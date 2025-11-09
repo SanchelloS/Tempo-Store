@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Условия доставки — TEMPO STORE</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css"> 
+   <link rel="stylesheet" href="css/product.css"> 
+      <link rel="stylesheet" href="css/delivery.css"> 
+
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+  <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script>
+</head>
+<body>
+
+  <header>
+    <div class="header-left">
+      <a href="index.html" class="logo">TEMPO STORE</a>
+      <div class="location">Полоцк <span style="font-size:10px;">&#9660;</span></div>
+    </div>
+    <div class="header-actions">
+      <div class="header-lang">
+        <span>Бел</span> <span class="active">Рус</span> <span>Eng</span>
+      </div>
+      <div class=""><a href="favorites.html">🤍</a></div>
+      <div class=""><a href="cart.html">🛒</a></div>
+    </div>
+  </header>
+
+  <div class="delivery-container" id="delivery-content"></div>
+
+<footer>
+    <div>
+      <div class="footer-logo">TEMPO STORE</div>
+    </div>
+    <div class="footer-links">
+      <div><a href="contacts.html">Контакты</a></div>
+      <div><a href="terms.html">Условия сервиса</a></div>
+       <div><a href="delivery.html">Условия доставки</a></div>
+    </div>
+  </footer>
+
+  <button id="backToTop" title="Наверх">↑</button>
+
+  <script>
+   $(document).ready(function () {
+  const $content = $('#delivery-content');
+
+  $content.append($('<h1>')
+    .addClass('fade-in fade-delay-1')
+    .text('Условия доставки'));
+
+  $content.append(
+    $('<div>').addClass('delivery-section fade-in fade-delay-2').append(
+      $('<h3>').text('Сроки доставки'),
+      $('<p>').text('Мы доставляем заказы в течение 2–5 рабочих дней по всей Беларуси. Для некоторых регионов доставка может занять до 7 дней.')
+    )
+  );
+
+  $content.append(
+    $('<div>').addClass('delivery-section fade-in fade-delay-3').append(
+      $('<h3>').text('Способы доставки'),
+      $('<ul>').append(
+        $('<li>').text('Курьерская доставка до двери'),
+        $('<li>').text('Пункты самовывоза'),
+        $('<li>').text('Почта Беларуси')
+      )
+    )
+  );
+
+  $content.append(
+    $('<div>').addClass('delivery-section fade-in fade-delay-4').append(
+      $('<h3>').text('Стоимость доставки'),
+      $('<p>').text('Бесплатно при заказе от 50 BYN. В остальных случаях — от 5 до 10 BYN в зависимости от региона.')
+    )
+  );
+
+  const $btn = $('<button>')
+    .addClass('back-btn button-animate fade-in fade-delay-4')
+    .text('Вернуться на главную')
+    .on('click', function () {
+      window.location.href = 'index.html';
+    });
+
+  const $infoBox = $('<div>')
+    .addClass('info-box fade-in fade-delay-3')
+    .text('Информация о доставке актуальна на 2025 год');
+
+  $content.append($infoBox);
+  $content.append($btn);
+});
+
+
+    document.addEventListener("DOMContentLoaded", function () {
+      const btn = document.getElementById("backToTop");
+
+      window.onscroll = function () {
+        if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {
+          btn.style.display = "block";
+        } else {
+          btn.style.display = "none";
+        }
+      };
+
+      btn.addEventListener("click", function () {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    });
+  </script>
+</body>
+</html>

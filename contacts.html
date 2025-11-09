@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Контакты | TEMPO STORE</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+   <link rel="stylesheet" href="css/contacts.css">
+</head>
+<body>
+<header>
+  <div class="header-left">
+    <a href="index.html" class="logo">TEMPO STORE</a>
+    <div class="location">Полоцк <span style="font-size:10px;">&#9660;</span></div>
+  </div>
+  <div class="header-actions">
+  <div class="header-lang">
+    <span>Бел</span> <span class="active">Рус</span> <span>Eng</span>
+  </div>
+</div>
+
+    <div class=""><a href="favorites.html">🤍</a></div>
+    <div class=""><a href="cart.html">🛒</a></div>
+  </div>
+</header>
+
+  <div class="contacts-container">
+    <div class="contacts-header">
+      <h1>TEMPO STORE</h1>
+      <div class="contacts-city">Полоцк</div>
+    </div>
+
+    <div class="contacts-section">
+  <h2>Наши офисы</h2>
+    <li><strong>Витебская область, г.п. Ушачи, +375297777777</strong></li>
+    <li><strong>Витебская область, город Полоцк, +375297777777</strong></li><br>
+  <h2>Интернет-магазин мерча TempoTech</h2>
+  <p>Добро пожаловать в интернет-магазин мерча TempoTech — место, где вы можете найти уникальные товары, вдохновленные нашими играми! Мы предлагаем коллекцию, которая позволяет вам стать частью нашего мира.</p>
+  
+  <h3>Что мы предлагаем:</h3>
+  <ul>
+    <li><strong>Одежда:</strong> Футболки, худи и кепки с оригинальными дизайнами, отражающими дух наших игр. Выразите свою индивидуальность и любовь к инди-играм!</li>
+    <li><strong>Аксессуары:</strong> Кружки, значки, постеры и наклейки — отличные способы украсить ваше пространство и показать свою преданность TempoTech.</li>
+    <li><strong>Коллекционные предметы:</strong> Ограниченные тиражи уникальных товаров для настоящих фанатов. Соберите свою коллекцию и поделитесь ею с друзьями!</li>
+    <li><strong>Подарки:</strong> Идеальные подарки для геймеров и любителей искусства. У нас есть что-то для каждого!</li>
+  </ul>
+  
+  <h3>Почему выбирают TempoTech?</h3>
+  <p>Мы заботимся о качестве и дизайне каждого предмета. Наша команда создает мерч с душой, чтобы вы могли наслаждаться не только играми, но и атмосферой, которую мы создаем.</p>
+  
+  <p>Исследуйте наш магазин и найдите что-то особенное для себя или в подарок! Присоединяйтесь к сообществу TempoTech и носите свои любимые игры с гордостью!</p>
+   <a href="tel:+375297752498" class="contacts-phone">+375 29 775 24 98</a>
+   <div class="map-container" style="width:100%; max-width:600px; height:400px; margin: 20px auto;">
+      <iframe 
+    src="https://yandex.by/map-widget/v1/?ll=28.051289%2C55.485913&z=14&source=constructor&mode=search&text=Полоцк" 
+    width="100%" 
+    height="400" 
+    frameborder="0" 
+    allowfullscreen 
+    style="border:0;">
+  </iframe>
+</div>
+</div>
+  </div>
+
+<footer>
+    <div>
+      <div class="footer-logo">TEMPO STORE</div>
+    </div>
+    <div class="footer-links">
+      <div><a href="contacts.html">Контакты</a></div>
+      <div><a href="terms.html">Условия сервиса</a></div>
+       <div><a href="delivery.html">Условия доставки</a></div>
+    </div>
+  </footer>
+
+  <button id="backToTop" title="Наверх">↑</button>
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const btn = document.getElementById("backToTop");
+
+    window.onscroll = function () {
+      if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {
+        btn.style.display = "block";
+      } else {
+        btn.style.display = "none";
+      }
+    };
+
+    btn.addEventListener("click", function () {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  });
+</script>
+
+</body>
+</html>

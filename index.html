@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TEMPO STORE</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/general.css">
+
+</head>
+
+<body>
+
+
+
+  <header>
+    <div class="header-left">
+      <a href="index.html" class="logo">TEMPO STORE</a>
+      <div class="location">Полоцк <span style="font-size:10px;">&#9660;</span></div>
+    </div>
+    <div class="header-actions">
+      <div class="header-lang">
+        <span>Бел</span> <span class="active">Рус</span> <span>Eng</span>
+      </div>
+      <div class=""><a href="favorites.html">🤍</a></div>
+      <div class=""><a href="cart.html">🛒</a></div>
+    </div>
+  </header>
+
+  <div class="banner">
+    <video autoplay muted loop playsinline class="img-banner">
+      <source src="video/RockDog_Trailer_tg.mov" type="video/mp4">
+      Ваш браузер не поддерживает видео.
+    </video>
+  </div>
+
+  <main class="main">
+    <h2>Кружки</h2>
+    <div class="card-list" id="mugs-list"></div>
+    <h2>Брелоки</h2>
+    <div class="card-list" id="keychains-list"></div>
+  </main>
+
+  <footer>
+    <div>
+      <div class="footer-logo">TEMPO STORE</div>
+    </div>
+    <div class="footer-links">
+      <div><a href="contacts.html">Контакты</a></div>
+      <div><a href="terms.html">Условия сервиса</a></div>
+       <div><a href="delivery.html">Условия доставки</a></div>
+    </div>
+    <div class="footer-copyright">
+      &copy; 2025 TEMPO STORE. Все права защищены.
+    </div>
+  </footer>
+
+  <script src="products.js"></script>
+  <script>
+ const renderProductCard = (product) => {
+  const oldPrice = product.oldPrice
+    ? `<span class="card-oldprice">${product.oldPrice} BYN</span>`
+    : "";
+
+ return `
+  <div class="card" data-id="${product.id}">
+    <img src="${product.image}" alt="${product.title}" class="card-img">
+    <div class="fav" data-id="${product.id}">🤍</div>
+    <div class="card-info">
+      <div class="card-title">${product.title}</div>
+      <div class="card-price">${product.price} BYN ${oldPrice}</div>
+      <div class="card-rating">★ ${product.rating}</div>
+    </div>
+  </div>
+`;
+
+};
+
+  const categories = {
+    "Кружки": document.getElementById("mugs-list"),
+    "Брелоки": document.getElementById("keychains-list"),
+  };
+
+  products.forEach(product => {
+    const container = categories[product.category];
+    if (container) {
+      container.innerHTML += renderProductCard(product);
+    }
+  });
+  document.addEventListener("DOMContentLoaded", () => {
+  let favorites = JSON.parse(localStorage.getItem("favorites") || "[]");
+
+  document.querySelectorAll(".card").forEach(card => {
+    card.addEventListener("click", (e) => {
+      if (e.target.closest(".fav")) return;
+      const id = card.dataset.id;
+      window.location.href = `product.html?id=${id}`;
+    });
+  });
+
+  document.querySelectorAll(".fav").forEach(fav => {
+    const id = fav.dataset.id;
+    if (favorites.includes(id)) {
+      fav.classList.add("active");
+      fav.textContent = "❤️";
+    }
+
+    fav.addEventListener("click", (e) => {
+      e.stopPropagation(); 
+      const id = fav.dataset.id;
+      if (favorites.includes(id)) {
+        favorites = favorites.filter(f => f !== id);
+        fav.classList.remove("active");
+        fav.textContent = "🤍";
+      } else {
+        favorites.push(id);
+        fav.classList.add("active");
+        fav.textContent = "❤️";
+      }
+      localStorage.setItem("favorites", JSON.stringify(favorites));
+    });
+  });
+});
+console.log(products);
+document.querySelectorAll('.card').forEach((card, index) => {
+  setTimeout(() => {
+    card.classList.add('visible');
+  }, index * 100);
+});
+window.addEventListener('load', () => {
+  const header = document.querySelector('header');
+  setTimeout(() => {
+    header.classList.add('slide-down');
+  }, 100); 
+  const scrollTopBtn = document.getElementById("scrollTopBtn");
+
+window.addEventListener("scroll", () => {
+  scrollTopBtn.style.display = window.scrollY > 300 ? "block" : "none";
+});
+
+scrollTopBtn.addEventListener("click", () => {
+  window.scrollTo({ top: 0, behavior: "smooth" });
+});
+
+});
+
+
+</script>
+
+  <button id="scrollTopBtn" title="Наверх">↑</button>
+
+
+</body>
+</html>

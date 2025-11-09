@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rockdog - TEMPO STORE</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/product.css">
+</head>
+<body>
+  <header>
+    <div class="header-left">
+      <a href="index.html" class="logo">TEMPO STORE</a>
+      <div class="location">Полоцк <span style="font-size:10px;">&#9660;</span></div>
+    </div>
+    <div class="header-actions">
+      <div class="header-lang">
+        <span>Бел</span> <span class="active">Рус</span> <span>Eng</span>
+      </div>
+      <div class=""><a href="favorites.html">🤍</a></div>
+      <div class=""><a href="cart.html">🛒</a></div>
+    </div>
+  </header>
+  <div class="product-page">
+    <div class="product-header">
+      <div class="product-nav">
+      </div>
+    </div>
+    
+    <div class="product-main">
+      <div class="product-gallery">
+        <div class="thumbnail-container">
+          <img src="" alt="Rockdog 1" class="thumbnail active" data-full="">
+          <img src="" alt="Rockdog 2" class="thumbnail" data-full="">
+          <img src="" alt="Rockdog 3" class="thumbnail" data-full="">
+        </div>
+        <div class="main-image-container">
+          <img src="" alt="Rockdog" class="product-image" id="main-product-image">
+        </div>
+      </div>
+      
+      <div class="product-info">
+        <h1 class="product-title" id="product-title"></h1>
+        
+        <div class="product-price-container">
+          <div class="product-price" id="product-price"></div>
+          <div class="product-oldprice" id="product-oldprice"></div>
+          <div class="product-discount" id="product-discount"></div>
+        </div>
+        
+        <div class="product-rating" id="product-rating">
+
+        </div>
+        
+        <div class="product-actions">
+          <button class="btn btn-primary" id="add-to-cart-btn">Добавить в корзину</button>
+          <a href="checkout.html">          <button class="btn btn-secondary">Оформить заказ</button></a>
+        </div>
+        <a href=""><button class="btn btn-secondary" style="margin-bottom: 40px;"><a href="contacts.html">Связаться</a></button></a>
+        
+        <div class="product-description">
+          <h2 class="product-section-title">Описание и характеристики</h2>
+          <p id="product-description"></p>
+        </div>
+        
+        <div>
+          <h2 class="product-section-title">Отзывы</h2>
+          <div class="product-reviews">
+            <div class="review-rating" id="product-review-rating"></div>
+            <div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+<footer>
+    <div>
+      <div class="footer-logo">TEMPO STORE</div>
+    </div>
+    <div class="footer-links">
+      <div><a href="contacts.html">Контакты</a></div>
+      <div><a href="terms.html">Условия сервиса</a></div>
+       <div><a href="delivery.html">Условия доставки</a></div>
+    </div>
+  </footer>
+
+  <script src="products.js"></script>
+<script>
+  const params = new URLSearchParams(window.location.search);
+  const productId = parseInt(params.get('id'));
+  const product = products.find(p => p.id === productId);
+
+  if (product) {
+    document.getElementById("product-title").textContent = product.title;
+    document.getElementById("product-price").textContent = product.price + " BYN";
+    document.getElementById("product-oldprice").textContent = product.oldPrice
+      ? product.oldPrice + " BYN"
+      : "";
+    document.getElementById("product-oldprice").style.display = product.oldPrice ? "inline" : "none";
+
+    const discount = product.oldPrice
+      ? Math.round((1 - product.price / product.oldPrice) * 100)
+      : 0;
+    document.getElementById("product-discount").textContent = discount ? `-${discount}%` : "";
+    document.getElementById("product-discount").style.display = discount ? "inline-block" : "none";
+
+    document.getElementById("product-rating").textContent = `★ ${product.rating}`;
+    document.getElementById("product-review-rating").textContent = product.rating;
+    document.querySelector(".product-reviews div:nth-child(2)").textContent = `(${product.reviewsCount} отзывов)`;
+    document.getElementById("product-description").textContent = product.description;
+
+    const galleryContainer = document.querySelector(".thumbnail-container");
+    const mainImage = document.getElementById("main-product-image");
+    galleryContainer.innerHTML = "";
+
+    product.gallery.forEach((imgSrc, index) => {
+      const thumb = document.createElement("img");
+      thumb.src = imgSrc;
+      thumb.className = "thumbnail" + (index === 0 ? " active" : "");
+      thumb.dataset.full = imgSrc;
+      thumb.alt = product.title + " " + (index + 1);
+      thumb.style.cursor = "pointer";
+
+      thumb.addEventListener("click", () => {
+        if (mainImage.src === imgSrc) return;
+
+        mainImage.classList.add('fade-out');
+        setTimeout(() => {
+          mainImage.src = imgSrc;
+          mainImage.classList.remove('fade-out');
+        }, 300);
+
+        document.querySelectorAll(".thumbnail").forEach(t => t.classList.remove("active"));
+        thumb.classList.add("active");
+      });
+
+      galleryContainer.appendChild(thumb);
+    });
+
+    if (product.gallery && product.gallery.length > 0) {
+      mainImage.src = product.gallery[0];
+    } else {
+      mainImage.src = ''; 
+    }
+
+  } else {
+    document.querySelector(".product-page").innerHTML = "<p>Товар не найден.</p>";
+  }
+
+  window.addEventListener('load', () => {
+    document.querySelector('.product-page').classList.add('visible');
+  });
+    document.addEventListener("DOMContentLoaded", function () {
+    const btn = document.getElementById("backToTop");
+
+    window.onscroll = function () {
+      if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {
+        btn.style.display = "block";
+      } else {
+        btn.style.display = "none";
+      }
+    };
+
+    btn.addEventListener("click", function () {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  });
+  document.getElementById("add-to-cart-btn").addEventListener("click", () => {
+  const cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+  const existing = cart.find(item => item.id === product.id);
+  if (!existing) {
+    cart.push({
+      id: product.id,
+      title: product.title,
+      price: product.price,
+      image: product.gallery[0] || "",
+       quantity: 1,
+    });
+  }
+
+  localStorage.setItem("cart", JSON.stringify(cart));
+  
+  const modal = document.getElementById("custom-modal");
+modal.classList.remove("hidden");
+setTimeout(() => {
+  modal.classList.add("hidden");
+}, 2000);
+
+
+});
+
+</script>
+
+<button id="backToTop" title="Наверх">↑</button>
+
+<div id="custom-modal" class="modal hidden">
+  <div class="modal-content">
+    <p>Товар добавлен в корзину!</p>
+  </div>
+</div>
+
+</body>
+</html>

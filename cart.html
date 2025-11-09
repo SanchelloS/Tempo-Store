@@ -1,0 +1,306 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Корзина - TEMPO STORE</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+   <link rel="stylesheet" href="css/styles.css">
+   <link rel="stylesheet" href="css/cart.css">
+</head>
+<body>
+  <header>
+    <div class="header-left">
+      <a class='logo' href='/'>TEMPO STORE</a>
+      <div class="location">Полоцк <span style="font-size:10px;">&#9660;</span></div>
+    </div>
+    <div class="header-actions">
+      <div class="header-lang">
+        <span>Бел</span> <span class="active">Рус</span> <span>Eng</span>
+      </div>
+          <div class=""><a href="favorites.html">🤍</a></div>
+
+      <div class="cart-icon">
+        🛒
+        <span id="cart-count"></span>
+      </div>
+    </div>
+  </header>
+  
+  <div class="cart-page">
+    <div class="cart-header">
+      <h1 class="cart-title">Корзина</h1>
+      <div class="cart-clear" id="clear-cart">Очистить корзину</div>
+    </div>
+    
+    <div id="cart-content">
+    </div>
+    
+    <div class="cart-summary">
+      <div class="summary-row">
+  <span id="items-label">Товары</span>
+  <span class="summary-price" id="subtotal-price"></span>
+</div>
+
+      <div class="summary-row">
+        <span>Скидка</span>
+        <span class="summary-price" id="discount-price"></span>
+      </div>
+      <div class="summary-row summary-total">
+        <span>Итого</span>
+        <span class="summary-price" id="total-price"></span>
+      </div>
+    </div>
+    
+    <div class="cart-actions">
+      <a class='btn btn-secondary' href='/'>Продолжить покупки</a>
+      <button class="btn btn-primary" id="checkout-btn">Оформить заказ</button>
+    </div>
+  </div>
+  
+ <footer>
+    <div>
+      <div class="footer-logo">TEMPO STORE</div>
+    </div>
+    <div class="footer-links">
+      <div><a href='/contacts'>Контакты</a></div>
+      <div><a href='/terms'>Условия сервиса</a></div>
+       <div><a href='/delivery'>Условия доставки</a></div>
+    </div>
+  </footer> 
+
+  <button id="backToTop" title="Наверх">↑</button>
+  
+ <script>
+document.addEventListener('DOMContentLoaded', function() {
+
+  const modal = document.getElementById("custom-modal");
+  const messageContainer = document.getElementById("modal-message");
+  const confirmModal = document.getElementById("confirm-modal");
+  const confirmMessage = document.getElementById("confirm-message");
+  const yesBtn = document.getElementById("confirm-yes");
+  const noBtn = document.getElementById("confirm-no");
+  window.addEventListener("load", () => {
+  document.body.classList.add("page-loaded");
+});
+
+  
+  function showModal(message, duration = 2000) {
+    messageContainer.textContent = message;
+    modal.style.display = "flex";
+    setTimeout(() => {
+      modal.style.display = "none";
+    }, duration);
+  }
+
+ 
+  function showConfirm(message) {
+    return new Promise((resolve) => {
+      confirmMessage.textContent = message;
+      confirmModal.style.display = "flex";
+
+      const cleanup = () => {
+        confirmModal.style.display = "none";
+        yesBtn.removeEventListener("click", onYes);
+        noBtn.removeEventListener("click", onNo);
+      };
+
+      const onYes = () => {
+        cleanup();
+        resolve(true);
+      };
+
+      const onNo = () => {
+        cleanup();
+        resolve(false);
+      };
+
+      yesBtn.addEventListener("click", onYes);
+      noBtn.addEventListener("click", onNo);
+      
+    });
+  }
+
+  function renderCart() {
+    const cart = JSON.parse(localStorage.getItem("cart")) || [];
+    const cartContent = document.getElementById("cart-content");
+    const subtotalPrice = document.getElementById("subtotal-price");
+    const discountPrice = document.getElementById("discount-price");
+    const totalPrice = document.getElementById("total-price");
+
+    document.getElementById("cart-count").textContent = cart.length || '';
+
+    if (cart.length === 0) {
+      cartContent.innerHTML = `
+        <div class="empty-cart">
+          <div class="empty-cart-icon">🛒</div>
+          <h2 class="empty-cart-title">Ваша корзина пуста</h2>
+          <p class="empty-cart-text">Добавьте товары, чтобы продолжить</p>
+          <a href="index.html" class="btn btn-primary">В каталог</a>
+        </div>
+      `;
+
+      document.querySelector(".cart-summary").style.display = "none";
+      document.querySelector(".cart-actions").style.display = "none";
+      document.querySelector(".cart-clear").style.display = "none";
+      return;
+    }
+
+    document.querySelector(".cart-summary").style.display = "block";
+    document.querySelector(".cart-actions").style.display = "flex";
+    document.querySelector(".cart-clear").style.display = "block";
+
+    cartContent.innerHTML = '';
+
+    let subtotal = 0;
+
+    cart.forEach(item => {
+      const itemTotal = item.price * item.quantity;
+      subtotal += itemTotal;
+
+      const cartItem = document.createElement('div');
+      cartItem.className = 'cart-item';
+      cartItem.innerHTML = `
+        <img src="${item.image}" alt="${item.title}" class="cart-item-image">
+        <div class="cart-item-info">
+          <div class="cart-item-title">${item.title}</div>
+          <div class="cart-item-price">${item.price} BYN</div>
+        </div>
+        <div class="cart-item-quantity">
+          <button class="quantity-btn minus" data-id="${item.id}">-</button>
+          <span class="quantity-value">${item.quantity}</span>
+          <button class="quantity-btn plus" data-id="${item.id}">+</button>
+        </div>
+        <div class="cart-item-total">${itemTotal.toFixed(2)} BYN</div>
+        <div class="cart-item-remove" data-id="${item.id}">✕</div>
+      `;
+
+      cartContent.appendChild(cartItem);
+    });
+
+    const discount = subtotal * 0.05;
+
+    subtotalPrice.textContent = `${subtotal.toFixed(2)} BYN`;
+    discountPrice.textContent = `-${discount.toFixed(2)} BYN (5%)`;
+    totalPrice.textContent = `${(subtotal - discount).toFixed(2)} BYN`;
+
+    document.querySelectorAll('.quantity-btn.minus').forEach(btn => {
+      btn.addEventListener('click', decreaseQuantity);
+    });
+
+    document.querySelectorAll('.quantity-btn.plus').forEach(btn => {
+      btn.addEventListener('click', increaseQuantity);
+    });
+
+    document.querySelectorAll('.cart-item-remove').forEach(btn => {
+      btn.addEventListener('click', removeItem);
+    });
+  }
+
+  function decreaseQuantity(e) {
+    const productId = parseInt(e.target.dataset.id);
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+    const itemIndex = cart.findIndex(item => item.id === productId);
+
+    if (itemIndex !== -1) {
+      if (cart[itemIndex].quantity > 1) {
+        cart[itemIndex].quantity -= 1;
+      } else {
+        cart.splice(itemIndex, 1);
+      }
+      localStorage.setItem("cart", JSON.stringify(cart));
+      renderCart();
+    }
+  }
+
+  function increaseQuantity(e) {
+    const productId = parseInt(e.target.dataset.id);
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+    const itemIndex = cart.findIndex(item => item.id === productId);
+
+    if (itemIndex !== -1) {
+      cart[itemIndex].quantity += 1;
+      localStorage.setItem("cart", JSON.stringify(cart));
+      renderCart();
+    }
+  }
+
+  function removeItem(e) {
+    const productId = parseInt(e.target.dataset.id);
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+    cart = cart.filter(item => item.id !== productId);
+    localStorage.setItem("cart", JSON.stringify(cart));
+
+    const itemElem = e.target.closest('.cart-item');
+    if (itemElem) {
+      itemElem.classList.add('removing');
+      setTimeout(() => {
+        itemElem.remove();
+        renderCart();
+        showModal("Товар удалён");
+      }, 300);
+    } else {
+      renderCart();
+      showModal("Товар удалён");
+    }
+  }
+
+  document.getElementById("clear-cart").addEventListener('click', async function() {
+    const confirmed = await showConfirm("Вы уверены, что хотите очистить корзину?");
+    if (confirmed) {
+      localStorage.removeItem("cart");
+      renderCart();
+      showModal("Корзина очищена");
+    }
+  });
+
+ document.getElementById("checkout-btn").addEventListener('click', function() {
+  const cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+  if (cart.length === 0) {
+    showModal("Ваша корзина пуста!");
+    return;
+  }
+
+  window.location.href = "checkout.html";
+});
+
+
+  document.querySelector('.cart-page').classList.add('visible');
+
+  const backToTopBtn = document.getElementById("backToTop");
+
+  window.onscroll = function() {
+    backToTopBtn.style.display = (window.scrollY > 300) ? "block" : "none";
+  };
+
+  backToTopBtn.addEventListener("click", function() {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  renderCart();
+});
+</script>
+
+
+<div id="custom-modal" class="modal" style="display: none;">
+  <div class="modal-content">
+    <p id="modal-message"></p>
+  </div>
+</div>
+
+<div id="confirm-modal" class="modal" style="display: none;">
+  <div class="modal-content">
+    <p id="confirm-message"></p>
+    <div class="modal-buttons">
+      <button id="confirm-yes" class="btn btn-danger">Да</button>
+      <button id="confirm-no" class="btn btn-secondary">Нет</button>
+    </div>
+  </div>
+</div>
+
+</div>
+</body>
+</html>

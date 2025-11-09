@@ -1,0 +1,189 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Оформление заказа | TEMPO STORE</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/product.css"> 
+    <link rel="stylesheet" href="css/checkout.css"> 
+
+  <link rel="stylesheet" href="https://code.jquery.com/ui/1.13.2/themes/base/jquery-ui.css" />
+
+  <style>
+
+  </style>
+
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script>
+</head>
+<body>
+
+  <header>
+    <div class="header-left">
+      <a class='logo' href='/'>TEMPO STORE</a>
+      <div class="location">Полоцк <span style="font-size:10px;">&#9660;</span></div>
+    </div>
+    <div class="header-actions">
+      <div class="header-lang">
+        <span>Бел</span> <span class="active">Рус</span> <span>Eng</span>
+      </div>
+      <div class=""><a href='/favorites'>🤍</a></div>
+      <div class=""><a href='/cart'>🛒</a></div>
+    </div>
+  </header>
+
+<h1 style="opacity: 0;">Оформление заказа</h1>
+
+<form id="order-form" style="opacity: 0;">
+  <label>Имя:</label>
+  <input type="text" id="name" name="name" required />
+  <div class="error" id="name-error"></div>
+
+  <label>Email:</label>
+  <input type="email" id="email" name="email" required />
+  <div class="error" id="email-error"></div>
+
+  <label>Телефон:</label>
+  <input type="text" id="phone" name="phone" required />
+  <div class="error" id="phone-error"></div>
+
+  <label>Дата доставки:</label>
+  <input type="text" id="delivery-date" name="delivery-date" placeholder="Выберите дату" autocomplete="off" required />
+  <div class="error" id="date-error"></div>
+
+  <label>Комментарий:</label>
+  <textarea id="comment" name="comment"></textarea>
+
+  <button type="submit" class="btn">Подтвердить заказ</button>
+</form>
+
+<div id="progressbar"><div></div></div>
+
+<div id="modal">
+  <div id="modal-content">
+    <span id="modal-close">&times;</span>
+    <p>Оператор свяжется с вами в течение 5 минут.</p>
+  </div>
+</div>
+
+<div id="dialog-confirm" title="Подтвердите заказ" style="display:none;">
+  <p>Вы уверены, что хотите подтвердить заказ?</p>
+</div>
+
+<footer class="footero" style="opacity: 0;">
+  <div class="footer-logo">TEMPO STORE</div>
+  <div class="footer-links">
+    <div><a href='/contacts'>Контакты</a></div>
+    <div><a href='/terms'>Условия сервиса</a></div>
+    <div><a href='/delivery'>Условия доставки</a></div>
+  </div>
+</footer>
+
+<script>
+  $(document).ready(function () {
+    setTimeout(() => {
+      $('header').addClass('fade-in-up');
+      $('h1').addClass('fade-in-up');
+      $('#order-form').addClass('fade-in-up');
+      $('footer.footero').addClass('fade-in-up');
+    }, 100);
+
+    $("#delivery-date").datepicker({
+      minDate: 0,
+      dateFormat: "dd.mm.yy"
+    });
+
+    $("#dialog-confirm").dialog({
+      autoOpen: false,
+      resizable: false,
+      height: "auto",
+      width: 400,
+      modal: true,
+      buttons: {
+        "Подтвердить": function () {
+          $(this).dialog("close");
+          processOrder();
+        },
+        "Отмена": function () {
+          $(this).dialog("close");
+        }
+      }
+    });
+
+    $("#order-form").on("submit", function (e) {
+      e.preventDefault();
+
+      let hasError = false;
+      $(".error").text("");
+
+      const name = $("#name").val().trim();
+      const email = $("#email").val().trim();
+      const phone = $("#phone").val().trim();
+      const deliveryDate = $("#delivery-date").val().trim();
+
+      if (name.length < 2) {
+        $("#name-error").text("Введите корректное имя.");
+        hasError = true;
+      }
+
+      const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailPattern.test(email)) {
+        $("#email-error").text("Введите корректный email.");
+        hasError = true;
+      }
+
+      const phonePattern = /^[0-9\+\-\s]{7,}$/;
+      if (!phonePattern.test(phone)) {
+        $("#phone-error").text("Введите корректный номер телефона.");
+        hasError = true;
+      }
+
+      if (!deliveryDate) {
+        $("#date-error").text("Выберите дату доставки.");
+        hasError = true;
+      }
+
+      if (!hasError) {
+        $("#dialog-confirm").dialog("open");
+      }
+    });
+
+    function processOrder() {
+      $("#progressbar").show().find('div').css('width', '0%');
+      let progress = 0;
+      const interval = setInterval(function () {
+        progress += 10;
+        $("#progressbar > div").css("width", progress + "%");
+        if (progress >= 100) {
+          clearInterval(interval);
+          $("#progressbar").hide();
+
+          $("#modal").fadeIn();
+          localStorage.removeItem("cart");
+          $("#order-form")[0].reset();
+
+          setTimeout(function () {
+            $("#modal").fadeOut();
+            window.location.href = "index.html";
+          }, 4000);
+        }
+      }, 300);
+    }
+
+    $("#modal-close").on("click", function () {
+      $("#modal").fadeOut();
+    });
+
+    $("#modal").on("click", function (e) {
+      if (e.target === this) {
+        $(this).fadeOut();
+      }
+    });
+  });
+</script>
+
+</body>
+</html>

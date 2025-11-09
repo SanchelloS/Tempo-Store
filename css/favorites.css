@@ -1,0 +1,68 @@
+body {
+    font-family: 'Montserrat', sans-serif;
+    margin: 0;
+    padding: 0;
+
+  }
+
+  h2 {
+    text-align: center;
+    margin-top: 2rem;
+    animation: fadeInDown 0.7s ease-out both;
+    margin-bottom: 50px;
+  }
+
+  .card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    opacity: 0;
+    transform: translateY(30px);
+    animation: fadeUp 0.6s ease forwards;
+  }
+
+  .card:nth-child(1) { animation-delay: 0.1s; }
+  .card:nth-child(2) { animation-delay: 0.2s; }
+  .card:nth-child(3) { animation-delay: 0.3s; }
+  .card:nth-child(4) { animation-delay: 0.4s; }
+  .card:nth-child(5) { animation-delay: 0.5s; }
+  .card:nth-child(6) { animation-delay: 0.6s; }
+  .card:nth-child(7) { animation-delay: 0.7s; }
+  .card:nth-child(8) { animation-delay: 0.8s; }
+  .card:nth-child(9) { animation-delay: 0.9s; }
+  .card:nth-child(10) { animation-delay: 0.10s; }
+  .card:nth-child(11) { animation-delay: 0.11s; }
+  .card:nth-child(12) { animation-delay: 0.12s; }
+  .card:nth-child(13) { animation-delay: 0.13s; }
+    .card:nth-child(14) { animation-delay: 0.14s; }
+  .card:nth-child(15) { animation-delay: 0.15s; }
+  .card:nth-child(16) { animation-delay: 0.16s; }
+  .card:nth-child(17) { animation-delay: 0.17s; }
+    .card:nth-child(18) { animation-delay: 0.18s; }
+  .card:nth-child(19) { animation-delay: 0.19s; }
+  .card:nth-child(20) { animation-delay: 0.20s; }
+  .card:nth-child(21) { animation-delay: 0.21s; }
+
+  .card:hover {
+    transform: translateY(-5px) scale(1.02);
+    box-shadow: 0 12px 24px rgba(0,0,0,0.15);
+  }
+#no-favorites{
+margin-bottom: 250px;
+padding-top: 200px;}
+#favorites-list{
+  margin-bottom: 100px;
+}
+
+
+
+
+ 
+
+  @keyframes fadeUp {
+    0% { opacity: 0; transform: translateY(30px); }
+    100% { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeInDown {
+    0% { opacity: 0; transform: translateY(-20px); }
+    100% { opacity: 1; transform: translateY(0); }
+  }

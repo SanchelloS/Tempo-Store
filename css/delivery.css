@@ -1,0 +1,83 @@
+   body {
+      font-family: 'Montserrat', sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+
+    .delivery-container {
+      max-width: 800px;
+      margin: 110px auto;
+      background: #fff;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .delivery-container h1 {
+      margin-top: 0;
+    }
+
+    .delivery-section {
+      margin-bottom: 20px;
+    }
+
+    .back-btn {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 10px 20px;
+      background: #000;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .info-box {
+      background: #dfefff;
+      padding: 15px;
+      margin-top: 20px;
+      border-radius: 10px;
+      font-weight: bold;
+      display: none;
+    }
+
+    #backToTop {
+      display: none;
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      padding: 10px;
+      font-size: 18px;
+      border-radius: 50%;
+      background-color: #333;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+    .fade-in {
+  opacity: 0;
+  transform: translateY(30px);
+  animation: fadeInUp 0.8s ease-out forwards;
+}
+
+@keyframes fadeInUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-delay-1 { animation-delay: 0.2s; }
+.fade-delay-2 { animation-delay: 0.4s; }
+.fade-delay-3 { animation-delay: 0.6s; }
+.fade-delay-4 { animation-delay: 0.8s; }
+
+.button-animate {
+  transition: transform 0.3s ease, background-color 0.3s ease;
+}
+
+.button-animate:hover {
+  transform: scale(1.05);
+  background-color: #333 !important;
+}

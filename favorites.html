@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Избранное – TEMPO STORE</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/terms.css" />
+    <link rel="stylesheet" href="css/favorites.css" />
+
+
+  <style>
+  
+</style>
+
+</head>
+
+<body>
+  <header>
+    <div class="header-left">
+      <a href="index.html" class="logo">TEMPO STORE</a>
+      <div class="location">Полоцк <span style="font-size:10px;">&#9660;</span></div>
+    </div>
+    <div class="header-actions">
+      <div class="header-lang">
+        <span>Бел</span> <span class="active">Рус</span> <span>Eng</span>
+      </div>
+      <div class=""><a href="favorites.html">❤️</a></div>
+      <div class=""><a href="cart.html">🛒</a></div>
+    </div>
+  </header>
+
+  <main class="main">
+    <h2>Избранные товары</h2>
+    <div id="favorites-list" class="card-list"></div>
+    <div id="no-favorites" style="text-align:center; display:none; margin-top:2rem;">Нет избранных товаров 😢</div>
+  </main>
+
+<footer>
+    <div>
+      <div class="footer-logo">TEMPO STORE</div>
+    </div>
+    <div class="footer-links">
+      <div><a href="contacts.html">Контакты</a></div>
+      <div><a href="terms.html">Условия сервиса</a></div>
+       <div><a href="delivery.html">Условия доставки</a></div>
+    </div>
+  </footer>
+
+  <script src="products.js"></script>
+  <script src="products.js"></script>
+<script>
+  const renderProductCard = (product) => {
+    const oldPrice = product.oldPrice
+      ? `<span class="card-oldprice">${product.oldPrice} BYN</span>`
+      : "";
+
+    return `
+      <div class="card" data-id="${product.id}">
+        <img src="${product.image}" alt="${product.title}" class="card-img">
+        <div class="fav active" data-id="${product.id}">❤️</div>
+        <div class="card-info">
+          <div class="card-title">${product.title}</div>
+          <div class="card-price">${product.price} BYN ${oldPrice}</div>
+          <div class="card-rating">★ ${product.rating}</div>
+        </div>
+      </div>
+    `;
+  };
+
+  document.addEventListener("DOMContentLoaded", () => {
+    const favoritesContainer = document.getElementById("favorites-list");
+    const noFavoritesMessage = document.getElementById("no-favorites");
+
+    const favorites = JSON.parse(localStorage.getItem("favorites") || "[]");
+
+    const favoriteProducts = products.filter(product =>
+      favorites.includes(String(product.id))
+    );
+
+    if (favoriteProducts.length === 0) {
+      noFavoritesMessage.style.display = "block";
+      return;
+    }
+
+    favoriteProducts.forEach(product => {
+      favoritesContainer.innerHTML += renderProductCard(product);
+    });
+
+    document.querySelectorAll(".card").forEach(card => {
+      card.addEventListener("click", (e) => {
+        if (e.target.closest(".fav")) return;
+        const id = card.dataset.id;
+        window.location.href = `product.html?id=${id}`;
+      });
+    });
+
+    document.querySelectorAll(".fav").forEach(fav => {
+      fav.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const id = String(fav.dataset.id);
+        let favorites = JSON.parse(localStorage.getItem("favorites") || "[]");
+
+        favorites = favorites.filter(f => f !== id);
+        localStorage.setItem("favorites", JSON.stringify(favorites));
+        location.reload(); 
+        
+      });
+      
+    });
+  });
+</script>
+</body>
+</html>
